@@ -1,0 +1,8 @@
+Rooms:160
+Patients:1000
+Planning horizon:14
+Scenario size:10
+--------------------------------------------------
+Total capacity = 488 X 14 = 6832 beds*days
+Total occupancy = 3566 (52.195550351288055%)
+Daily occupancy = 26%, 33%, 39%, 45%, 48%, 52%, 58%, 60%, 58%, 60%, 61%, 61%, 62%, 61%, 
