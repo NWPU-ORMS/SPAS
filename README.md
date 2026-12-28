@@ -22,7 +22,9 @@ Our instance generation program is based on the program of [Ceschia and Schaerf 
 
 ## Instance Organization
 
-The benchmark set covers both **1-day overstay** and **2-day overstay** cases across 8 instance families (`S-S` through `L-M`), each with 4 demand-to-supply ratio (DSR) levels (`DSR40`, `DSR50`, `DSR60`, `DSR70`):
+**Instance availability.** The repository currently contains 62 of the 64 benchmark instances. The **2-day overstay** versions of `L-M-60` and `L-M-70` are temporarily unavailable. We will add them once we recover and verify the original files. Both 1-day versions are available.
+
+The benchmark design covers 1-day and 2-day overstays across eight families, each with four nominal demand-to-supply ratio (DSR) levels.
 
 | Family | Rooms | Patients | Planning Horizon (Days) | Legacy Folder Name |
 | :--- | :---: | :---: | :---: | :--- |
@@ -35,13 +37,20 @@ The benchmark set covers both **1-day overstay** and **2-day overstay** cases ac
 | `L-S` | 160 | 1,000 | 14 | `Uset1001` |
 | `L-M` | 160 | 2,000 | 28 | `Uset2000` |
 
-*Note: In legacy `Uset*` folders (e.g., `static version/example/overstay_1day/Uset1000` and `overstay_2days/Uset1000`), subfolders `N1`–`N4` correspond to `DSR40`–`DSR70`, respectively.*
+The `M-L` instances are in `static version/example/overstay_1day/Uset1000/` and `static version/example/overstay_2days/Uset1000/`. In legacy `Uset*` folders, `N1`, `N2`, `N3`, and `N4` correspond to nominal DSR levels of 40%, 50%, 60%, and 70%, respectively. The realized DSR may differ from the nominal level. It appears as the percentage on the `Total occupancy` line in each instance's `profile.txt`.
 
 ## Errata for Supplementary Material
 
-- For the 12 large instances (`M-L-40` to `L-M-70`), the `SAA-SV` values in **Table 13 (1-day overstay)** and **Table 14 (2-day overstay)** were inadvertently swapped during typesetting.
-- The correct `SAA-SV` values for each case are those reported in **Table 16 (1-day overstay)** and **Table 17 (2-day overstay)** (e.g., for `M-L-40` with $W^{OP} = 100$, the 1-day objective is `106,557.4` and the 2-day objective is `230,314.4`).
+For the 12 instances from `M-L-40` through `L-M-70`, we inadvertently interchanged the SAA-SV objective values in **Tables 13 and 14** while preparing the supplementary tables.
+
+For $W^{OP} = 100$, use the SAA-SV objective values in **Table 16** for the 1-day case and **Table 17** for the 2-day case. For example, the corresponding values for `M-L-40` are `106,557.4` and `230,314.4`, respectively.
+
+## Reproducibility Note
+
+In `instance generator/ins_gen.py`, the condition `rg != 'All' or rg != 'SG'` is always true. As a result, the generator adds a gender penalty of 50 per patient per night to the assignment cost for every room with the `SG` or `All` policy, regardless of the patient's gender.
+
+We retain the original cost calculation and the corresponding `C_pr.txt` files to support replication of the reported experiments. For new instances, the intended condition is `rg not in ('All', 'SG')`. Using this correction changes the cost matrices.
 
 ## Requirements
 
-The models were implemented and solved using Gurobi Optimizer 11.0.0 with its default parameter settings. 
+The models were implemented and solved using Gurobi Optimizer 11.0.0 with its default parameter settings.
